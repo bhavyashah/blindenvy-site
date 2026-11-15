@@ -10,17 +10,25 @@ const setHeaderState = () => {
 setHeaderState();
 window.addEventListener("scroll", setHeaderState, { passive: true });
 
+const setNavOpen = (isOpen) => {
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  header.classList.toggle("nav-active", isOpen);
+  document.body.classList.toggle("nav-open", isOpen);
+};
+
 navToggle.addEventListener("click", () => {
   const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-  navToggle.setAttribute("aria-expanded", String(!isOpen));
-  header.classList.toggle("nav-active", !isOpen);
-  document.body.classList.toggle("nav-open", !isOpen);
+  setNavOpen(!isOpen);
+  if (!isOpen) nav.querySelector("a").focus();
 });
 
 nav.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) {
-    navToggle.setAttribute("aria-expanded", "false");
-    header.classList.remove("nav-active");
-    document.body.classList.remove("nav-open");
+  if (event.target instanceof HTMLAnchorElement) setNavOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+    setNavOpen(false);
+    navToggle.focus();
   }
 });
