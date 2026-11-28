@@ -782,6 +782,41 @@ section {
   margin-top: 1.25rem;
 }
 
+
+.contact-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  display: grid;
+  gap: 0.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.9rem 1rem;
+}
+
+.contact-name {
+  font-weight: 850;
+}
+
+.contact-role {
+  color: var(--amber);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.contact-list a {
+  justify-self: start;
+  padding-block: 0.25rem;
+  color: var(--ink);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
 .form-note a,
 .site-footer a {
   display: inline-block;
